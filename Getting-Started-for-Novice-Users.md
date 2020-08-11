@@ -15,3 +15,29 @@ Click on "New" and input the path to the Neocities.NET .EXE file (`C:\NeocitiesN
 </details>
 
 Now that you've added Neocities.NET to your path, open up your terminal and type `neocitiesnet --help`. If you added the program to your PATH correctly, you should see several commands appear on screen and a brief explanation of what they do.
+
+## Where does a "shell scripting language" come in?
+
+It's feasible to upload single files by hand-typing `neocitiesnet modify --upload path/to/my/cool/file.webm`, but wouldn't it be great if you could upload batches of files and/or folders to your Neocities website by just typing a command name? That's where a shell scripting language comes in handy. Two well-known shell scripting languages are Bash and PowerShell. 
+
+For Windows users, I would recommend carving out a few afternoons to [learn about PowerShell](https://docs.microsoft.com/en-us/powershell/scripting/learn/ps101/01-getting-started?view=powershell-5.1) and experiment with making your own scripts to use from your PowerShell profile.
+
+An example of how I use Neocities.NET and PowerShell is to synchronize my [Hugo blog](https://gohugo.io/) from my local PC to my Neocities website. I have something similar to the following script that generates my blog using Hugo's CLI and then uploads the output to my Neocities website using Neocities.NET:
+
+```powershell
+function Update-Neocities 
+{
+    Write-Output "Updating blog..."
+    Set-Location C:\Users\jon\Documents\MyBlog
+    Push-Location
+
+    Write-Output "Calling 'hugo' to build website"
+    hugo.exe
+
+    Set-Location .\public
+
+    NeocitiesNET.exe modify --upload Get-Location
+}
+```
+
+Whenever I write a post and want to update my blog, I can simply type `Update-Neocities` (or `update-neocities`) from the command line and it'll automagically build my website with its new content and push it to Neocities!
