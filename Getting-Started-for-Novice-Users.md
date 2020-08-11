@@ -41,3 +41,7 @@ function Update-Neocities
 ```
 
 Whenever I write a post and want to update my blog, I can simply type `Update-Neocities` (or `update-neocities`) from the command line and it'll automagically build my website with its new content and push it to Neocities!
+
+---
+
+Now you're ready to start using the CLI for real. Head on over to the regular [Getting Started](https://github.com/jmarkman/Neocities.NET/wiki/Getting-Started) page to get a look at the commands offered by Neocities.NET.
