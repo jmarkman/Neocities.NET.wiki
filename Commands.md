@@ -24,3 +24,21 @@
 * The date your site was last updated/modified
 * The custom domain for your site, if applicable
 * The tags you have associated with your website
+
+#### --sitedatafor, -A
+
+`neocitiesnet get --sitedatafor [website name]` will print the metadata of the website provided to the command. The information logged will be the same as when calling `--mysitedata`.
+
+#### --apikey, -k
+
+`neocitiesnet get --apikey` will retrieve the API key associated with your website. Mostly useful if you're using username/sitename:password authentication, because if you haven't generated an API key for your website, calling `--apikey` will signal to the Neocities API that it should generate an API key for your website. It'll then provide the newly created API key to this command, logging it to your console.
+
+## POST Commands
+
+#### --upload, -u
+
+`neocitiesnet modify --upload [filepath]` will upload the item specified to your website. If a directory is specified, this command will upload all of the files and the contents of any subdirectories in the local directory to their correct remote directories.
+
+#### --delete, -d
+
+`neocitiesnet modify --delete [remote filepath]` will delete the specified item from your website. You can specify multiple remote files to delete by separating them with a colon (`:`).
