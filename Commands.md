@@ -42,3 +42,29 @@
 #### --delete, -d
 
 `neocitiesnet modify --delete [remote filepath]` will delete the specified item from your website. You can specify multiple remote files to delete by separating them with a colon (`:`).
+
+## Account Commands
+
+#### --addkey
+
+`neocitiesnet account --addkey [username/sitename]:[API key]` will add the API key associated with your website/one of your websites to the account manager, with your username or site name as an identifier.
+
+#### --addpass
+
+`neocitiesnet account --addkey [username]:[password]` will add your account/website password to the account manager, with your username or site name as an identifier.
+
+#### --updatekey
+
+`neocitiesnet account --updatekey [username/sitename]:[new/updated API key]` will update the API key for the associated username/site name.
+
+#### --updatepass
+
+`neocitiesnet account --updatepass [username/sitename]:[new/updated password]` will update the password for the associated username/site name.
+
+#### --use
+
+`neocitiesnet account --use [username/sitename]` will set the provided account to be the primary account for API operations.
+
+#### --delete
+
+`neocitiesnet account --delete [username/sitename]` will delete the provided account from the list of accounts you have added so far.
