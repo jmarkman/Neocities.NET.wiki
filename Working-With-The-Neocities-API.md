@@ -66,7 +66,7 @@ or
 
 `/api/delete?filenames=[file1.png,file2.jpg,file3.wav]` 
 
-it's all done up as a POST request. Because of that, it can be wrapped up in a `FormUrlEncodedContent` object in C# and that object can receive an array of filenames, each with the key `filenames[]`. Dynamically typed languages can simply just pass a dictionary.
+it's all done up as a POST request. Because of that, it can be wrapped up in a [FormUrlEncodedContent](https://docs.microsoft.com/en-us/dotnet/api/system.net.http.formurlencodedcontent?view=netcore-3.1) object in C# and that object can receive an array of filenames, each with the key `filenames[]`. Dynamically typed languages can simply just pass a dictionary.
 
 Singular deletions look like
 
