@@ -57,3 +57,17 @@ The `upload` endpoint accepts a single file for uploading. Since this is a POST 
 However, what's unique about the `upload` endpoint is that the `name` you provide to the file will be the file's location on your website's filesystem. For uploading single files right to your website, you can just specify the filename and extension (i.e., `foo.webm`) and it'll push it right to the root of your website's filesystem. If you want to send your file to a certain directory, you need to specify the directory as part of the name when adding the data to your `MultipartFormDataContent` or even a `cURL` request, so the name property would look something like `./baz/bar/foo.webm`.
 
 ## /api/delete
+
+The `delete` endpoint documentation is deceiving because the way the url parameters are formed isn't what one would normally expect. There's a `filenames` argument that says it takes an array of filenames, but it's not really in the way one would normally expect. Instead of something like
+
+`/api/delete?filenames[]=file1.png,file2.jpg,file3.wav`
+
+or
+
+`/api/delete?filenames=[file1.png,file2.jpg,file3.wav]` 
+
+but since it's all done up as a POST request, it can be wrapped up in a `FormUrlEncodedContent` object in C# and that object can receive an array of filenames, each with the key `filenames[]`. Dynamically typed languages can simply just pass a dictionary.
+
+Singular deletions look like
+
+`/api/delete?filenames[]=file1.png`
