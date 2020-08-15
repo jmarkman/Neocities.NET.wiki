@@ -33,6 +33,10 @@
 
 `neocitiesnet get --apikey` will retrieve the API key associated with your website. Mostly useful if you're using username/sitename:password authentication, because if you haven't generated an API key for your website, calling `--apikey` will signal to the Neocities API that it should generate an API key for your website. It'll then provide the newly created API key to this command, logging it to your console.
 
+#### --json, -j
+
+If you'd like to see the raw JSON from the Neocities API endpoint, append the `--json` or `-j` option to the GET option that you're trying to call. For example, `neocitiesnet get --allfiles --json` will return the json for all of the files on your Neocities website. The `--json` option is handy if you'd like to pipe the output of the command to a JSON file on your local computer in whichever shell scripting language you're using.
+
 ## POST Commands
 
 #### --upload, -u
